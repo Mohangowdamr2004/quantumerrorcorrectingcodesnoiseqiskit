@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/raw/*.csv
+models/**/*.pkl
+!models/*/best_model.pkl
+results/figures/**/*.html
+.ipynb_checkpoints/
+

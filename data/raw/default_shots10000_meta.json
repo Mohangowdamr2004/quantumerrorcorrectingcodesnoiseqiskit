@@ -1,0 +1,385 @@
+{
+  "generated_at_utc": "2026-12-08T13:39:09.134394+00:00",
+  "profile": "default_shots10000",
+  "splits_generated": [
+    "test"
+  ],
+  "seed": 42,
+  "row_counts": {
+    "test": 2200
+  },
+  "total_rows": 2200,
+  "generation_time_seconds": 37.503,
+  "split_generation_time_seconds": {
+    "test": 37.28
+  },
+  "package_versions": {
+    "qiskit": "2.6.3",
+    "qiskit-aer": "0.18.4",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  },
+  "config_snapshot": {
+    "project": {
+      "seed": 42
+    },
+    "circuit": {
+      "n_qubits": 4,
+      "gate_set": "ry_rz_cx",
+      "entangler": "chain"
+    },
+    "noise_profiles": {
+      "default": {
+        "p1": 0.001,
+        "p2": 0.01
+      },
+      "low": {
+        "p1": 0.0005,
+        "p2": 0.005
+      },
+      "high": {
+        "p1": 0.002,
+        "p2": 0.02
+      },
+      "realistic": {
+        "p1": 0.0005,
+        "p2": 0.008,
+        "per_qubit_spread": 0.3,
+        "thermal_relaxation": {
+          "t1_us": 100,
+          "t2_us": 80,
+          "gate_time_1q_ns": 50,
+          "gate_time_2q_ns": 300
+        },
+        "coherent": {
+          "cx_zz_angle_rad": 0.03
+        },
+        "readout": {
+          "p01": 0.02,
+          "p10": 0.04,
+          "per_qubit_spread": 0.3
+        },
+        "shots": null
+      },
+      "default_shots100": {
+        "p1": 0.001,
+        "p2": 0.01,
+        "shots": 100
+      },
+      "default_shots1000": {
+        "p1": 0.001,
+        "p2": 0.01,
+        "shots": 1000
+      },
+      "default_shots10000": {
+        "p1": 0.001,
+        "p2": 0.01,
+        "shots": 10000
+      }
+    },
+    "active_noise_profile": "default",
+    "observables": [
+      "Z0",
+      "Z1",
+      "Z2",
+      "Z3",
+      "Z0Z1",
+      "Z1Z2",
+      "Z2Z3"
+    ],
+    "target_observable": "Z0Z1",
+    "depth_split": {
+      "train": {
+        "min": 2,
+        "max": 8,
+        "circuits_per_depth": 400
+      },
+      "test": {
+        "min": 10,
+        "max": 20,
+        "circuits_per_depth": 200
+      }
+    },
+    "clifford_training": {
+      "enabled": false
+    },
+    "paths": {
+      "raw": "data/raw",
+      "processed": "data/processed",
+      "models": "models",
+      "results": "results",
+      "figures": "results/figures"
+    },
+    "runtime": {
+      "eta_after_circuits": 50,
+      "range_tolerance": 1e-09,
+      "scatter_max_points": 2000
+    },
+    "ml": {
+      "clip": [
+        -1.0,
+        1.0
+      ],
+      "feature_sets": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "target_forms": [
+        "direct",
+        "residual"
+      ],
+      "models": [
+        "ridge",
+        "random_forest",
+        "hist_gb",
+        "mlp"
+      ],
+      "validation": {
+        "holdout_top_depths": 2,
+        "cv_folds": 5
+      },
+      "search": {
+        "n_iter": 30,
+        "ridge": {
+          "alpha": {
+            "log_uniform": [
+              0.0001,
+              100.0
+            ]
+          }
+        },
+        "random_forest": {
+          "n_estimators": [
+            100,
+            200,
+            400
+          ],
+          "max_depth": [
+            4,
+            8,
+            12,
+            null
+          ],
+          "min_samples_leaf": [
+            1,
+            3,
+            5,
+            10
+          ]
+        },
+        "hist_gb": {
+          "learning_rate": {
+            "log_uniform": [
+              0.01,
+              0.3
+            ]
+          },
+          "max_depth": [
+            3,
+            5,
+            8,
+            null
+          ],
+          "max_iter": [
+            100,
+            200,
+            400
+          ],
+          "l2_regularization": {
+            "log_uniform": [
+              0.0001,
+              1.0
+            ]
+          }
+        },
+        "mlp": {
+          "hidden_layer_sizes": [
+            [
+              32
+            ],
+            [
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              128,
+              64
+            ]
+          ],
+          "alpha": {
+            "log_uniform": [
+              1e-05,
+              0.1
+            ]
+          },
+          "learning_rate_init": {
+            "log_uniform": [
+              0.0001,
+              0.01
+            ]
+          }
+        }
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "bootstrap": {
+        "n_resamples": 1000,
+        "ci": 0.95
+      },
+      "learning_curve_fractions": [
+        0.1,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "error_buckets": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "fast": {
+        "n_iter": 3,
+        "seeds": [
+          0,
+          1
+        ],
+        "bootstrap_resamples": 50
+      }
+    },
+    "baselines": {
+      "methods": [
+        "zne",
+        "cdr"
+      ],
+      "n_jobs": -1,
+      "qasm_check_rows": 20,
+      "subset": {
+        "test_per_depth": 50,
+        "tuning_per_depth": 30
+      },
+      "zne": {
+        "fold": "global",
+        "scale_factor_sets": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "extrapolators": [
+          "linear",
+          "richardson",
+          "exponential",
+          "poly2"
+        ]
+      },
+      "cdr": {
+        "num_training_circuits": [
+          10,
+          20,
+          40
+        ],
+        "fraction_non_clifford": [
+          0.1,
+          0.3,
+          0.5
+        ],
+        "fit": "linear"
+      },
+      "fast": {
+        "test_per_depth": 3,
+        "tuning_per_depth": 2,
+        "scale_factor_sets": [
+          [
+            1,
+            3
+          ]
+        ],
+        "extrapolators": [
+          "linear"
+        ],
+        "num_training_circuits": [
+          4
+        ],
+        "fraction_non_clifford": [
+          0.3
+        ]
+      }
+    },
+    "experiments": {
+      "profiles_for_size_and_depth": [
+        "default",
+        "realistic"
+      ],
+      "training_size": {
+        "fractions": [
+          0.05,
+          0.1,
+          0.2,
+          0.4,
+          0.7,
+          1.0
+        ],
+        "repeats": 5
+      },
+      "depth_limit": {
+        "train_max_depth_options": [
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "mismatch": {
+        "train_profile": "default",
+        "test_profiles": [
+          "low",
+          "default",
+          "high",
+          "realistic"
+        ]
+      },
+      "shots": {
+        "profiles": [
+          "default_shots100",
+          "default_shots1000",
+          "default_shots10000"
+        ]
+      },
+      "fast": {
+        "fractions": [
+          0.2,
+          1.0
+        ],
+        "repeats": 2,
+        "train_max_depth_options": [
+          4,
+          8
+        ]
+      }
+    }
+  }
+}

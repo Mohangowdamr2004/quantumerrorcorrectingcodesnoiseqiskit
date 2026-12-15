@@ -1,0 +1,7 @@
+method,noisy_executions_per_value,classical_ideal_sims_per_value,one_time_train_circuits,notes
+raw_noisy,1.0,0.0,0,Direct noisy measurement of target observable
+global_rescale,1.0,0.0,2800,Uses same single noisy run; scalar k fitted once on train
+ZNE,3.0,0.0,0,"Noise-amplified circuit runs per value (zne|[1, 3, 5]|richardson)"
+CDR,41.0,40.0,0,Noisy runs = num_training_circuits + 1; ideal sims are classical (0 hardware runs)
+ML,1.0,0.0,2800,Assumes all observables are Z-type so one Z-basis measurement setting yields all features simultaneously
+depth_rescale,1.0,0.0,2800,Uses same single noisy run; depth decay alpha=0.97304 fitted on train

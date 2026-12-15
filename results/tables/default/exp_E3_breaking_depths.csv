@@ -1,0 +1,5 @@
+profile,train_max_depth,overall_test_mae,breaking_depth_vs_raw,breaking_depth_vs_zne
+default,4,0.021178235276972397,none,10
+default,5,0.007394234687512931,none,none
+default,6,0.010126983137424161,none,none
+default,8,0.011563464151448303,none,none

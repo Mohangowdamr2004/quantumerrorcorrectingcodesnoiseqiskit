@@ -1,0 +1,587 @@
+{
+  "generated_at_utc": "2026-12-08T15:51:08.358653+00:00",
+  "profile": "realistic",
+  "splits_generated": [
+    "train",
+    "test"
+  ],
+  "seed": 42,
+  "row_counts": {
+    "train": 2800,
+    "test": 2200
+  },
+  "total_rows": 5000,
+  "generation_time_seconds": 116.222,
+  "split_generation_time_seconds": {
+    "train": 53.257,
+    "test": 62.628
+  },
+  "package_versions": {
+    "qiskit": "1.3.2",
+    "qiskit-aer": "0.15.1",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3"
+  },
+  "config_snapshot": {
+    "project": {
+      "seed": 42
+    },
+    "circuit": {
+      "n_qubits": 4,
+      "gate_set": "ry_rz_cx",
+      "entangler": "chain"
+    },
+    "noise_profiles": {
+      "default": {
+        "p1": 0.001,
+        "p2": 0.01
+      },
+      "low": {
+        "p1": 0.0005,
+        "p2": 0.005
+      },
+      "high": {
+        "p1": 0.002,
+        "p2": 0.02
+      },
+      "realistic": {
+        "p1": 0.0005,
+        "p2": 0.008,
+        "per_qubit_spread": 0.3,
+        "thermal_relaxation": {
+          "t1_us": 100,
+          "t2_us": 80,
+          "gate_time_1q_ns": 50,
+          "gate_time_2q_ns": 300
+        },
+        "coherent": {
+          "cx_zz_angle_rad": 0.03
+        },
+        "readout": {
+          "p01": 0.02,
+          "p10": 0.04,
+          "per_qubit_spread": 0.3
+        },
+        "shots": null
+      },
+      "default_shots100": {
+        "p1": 0.001,
+        "p2": 0.01,
+        "shots": 100
+      },
+      "default_shots1000": {
+        "p1": 0.001,
+        "p2": 0.01,
+        "shots": 1000
+      },
+      "default_shots10000": {
+        "p1": 0.001,
+        "p2": 0.01,
+        "shots": 10000
+      }
+    },
+    "active_noise_profile": "default",
+    "observables": [
+      "Z0",
+      "Z1",
+      "Z2",
+      "Z3",
+      "Z0Z1",
+      "Z1Z2",
+      "Z2Z3"
+    ],
+    "target_observable": "Z0Z1",
+    "depth_split": {
+      "train": {
+        "min": 2,
+        "max": 8,
+        "circuits_per_depth": 400
+      },
+      "test": {
+        "min": 10,
+        "max": 20,
+        "circuits_per_depth": 200
+      }
+    },
+    "clifford_training": {
+      "enabled": false
+    },
+    "paths": {
+      "raw": "data/raw",
+      "processed": "data/processed",
+      "models": "models",
+      "results": "results",
+      "figures": "results/figures"
+    },
+    "runtime": {
+      "eta_after_circuits": 50,
+      "range_tolerance": 1e-09,
+      "scatter_max_points": 2000
+    },
+    "ml": {
+      "clip": [
+        -1.0,
+        1.0
+      ],
+      "feature_sets": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "target_forms": [
+        "direct",
+        "residual"
+      ],
+      "models": [
+        "ridge",
+        "random_forest",
+        "hist_gb",
+        "mlp"
+      ],
+      "validation": {
+        "holdout_top_depths": 2,
+        "cv_folds": 5
+      },
+      "search": {
+        "n_iter": 30,
+        "ridge": {
+          "alpha": {
+            "log_uniform": [
+              0.0001,
+              100.0
+            ]
+          }
+        },
+        "random_forest": {
+          "n_estimators": [
+            100,
+            200,
+            400
+          ],
+          "max_depth": [
+            4,
+            8,
+            12,
+            null
+          ],
+          "min_samples_leaf": [
+            1,
+            3,
+            5,
+            10
+          ]
+        },
+        "hist_gb": {
+          "learning_rate": {
+            "log_uniform": [
+              0.01,
+              0.3
+            ]
+          },
+          "max_depth": [
+            3,
+            5,
+            8,
+            null
+          ],
+          "max_iter": [
+            100,
+            200,
+            400
+          ],
+          "l2_regularization": {
+            "log_uniform": [
+              0.0001,
+              1.0
+            ]
+          }
+        },
+        "mlp": {
+          "hidden_layer_sizes": [
+            [
+              32
+            ],
+            [
+              64
+            ],
+            [
+              64,
+              64
+            ],
+            [
+              128,
+              64
+            ]
+          ],
+          "alpha": {
+            "log_uniform": [
+              1e-05,
+              0.1
+            ]
+          },
+          "learning_rate_init": {
+            "log_uniform": [
+              0.0001,
+              0.01
+            ]
+          }
+        }
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "bootstrap": {
+        "n_resamples": 1000,
+        "ci": 0.95
+      },
+      "learning_curve_fractions": [
+        0.1,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "error_buckets": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "fast": {
+        "n_iter": 3,
+        "seeds": [
+          0,
+          1
+        ],
+        "bootstrap_resamples": 50
+      }
+    },
+    "baselines": {
+      "methods": [
+        "zne",
+        "cdr"
+      ],
+      "n_jobs": -1,
+      "qasm_check_rows": 20,
+      "subset": {
+        "test_per_depth": 50,
+        "tuning_per_depth": 30
+      },
+      "zne": {
+        "fold": "global",
+        "scale_factor_sets": [
+          [
+            1,
+            3,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "extrapolators": [
+          "linear",
+          "richardson",
+          "exponential",
+          "poly2"
+        ]
+      },
+      "cdr": {
+        "num_training_circuits": [
+          10,
+          20,
+          40
+        ],
+        "fraction_non_clifford": [
+          0.1,
+          0.3,
+          0.5
+        ],
+        "fit": "linear"
+      },
+      "fast": {
+        "test_per_depth": 3,
+        "tuning_per_depth": 2,
+        "scale_factor_sets": [
+          [
+            1,
+            3
+          ]
+        ],
+        "extrapolators": [
+          "linear"
+        ],
+        "num_training_circuits": [
+          4
+        ],
+        "fraction_non_clifford": [
+          0.3
+        ]
+      }
+    },
+    "experiments": {
+      "profiles_for_size_and_depth": [
+        "default",
+        "realistic"
+      ],
+      "training_size": {
+        "fractions": [
+          0.05,
+          0.1,
+          0.2,
+          0.4,
+          0.7,
+          1.0
+        ],
+        "repeats": 5
+      },
+      "depth_limit": {
+        "train_max_depth_options": [
+          4,
+          5,
+          6,
+          8
+        ]
+      },
+      "mismatch": {
+        "train_profile": "default",
+        "test_profiles": [
+          "low",
+          "default",
+          "high",
+          "realistic"
+        ]
+      },
+      "shots": {
+        "profiles": [
+          "default_shots100",
+          "default_shots1000",
+          "default_shots10000"
+        ]
+      },
+      "fast": {
+        "fractions": [
+          0.2,
+          1.0
+        ],
+        "repeats": 2,
+        "train_max_depth_options": [
+          4,
+          8
+        ]
+      }
+    },
+    "dashboard": {
+      "app_title": "Quantum Error Mitigation Studio",
+      "tagline": "Comparing shallow-trained ML error mitigation against Mitiq ZNE and CDR across deeper NISQ circuits",
+      "page_icon": "\u269b\ufe0f",
+      "profiles": [
+        "default",
+        "realistic"
+      ],
+      "default_profile": "default",
+      "tabs": [
+        {
+          "key": "overview",
+          "label": "Overview"
+        },
+        {
+          "key": "live_lab",
+          "label": "Live Lab"
+        },
+        {
+          "key": "compare",
+          "label": "Compare"
+        },
+        {
+          "key": "depth",
+          "label": "Depth"
+        },
+        {
+          "key": "experiments",
+          "label": "Experiments"
+        },
+        {
+          "key": "data_explorer",
+          "label": "Data"
+        },
+        {
+          "key": "about",
+          "label": "About"
+        }
+      ],
+      "methods": {
+        "ideal": {
+          "label": "Ideal (Noiseless)",
+          "color": "#7CC6FF"
+        },
+        "raw_noisy": {
+          "label": "Raw Noisy",
+          "color": "#94A3B8"
+        },
+        "global_rescale": {
+          "label": "Global Rescale",
+          "color": "#CBD5E1"
+        },
+        "depth_rescale": {
+          "label": "Depth Rescale",
+          "color": "#38BDF8"
+        },
+        "ZNE": {
+          "label": "ZNE (Mitiq)",
+          "color": "#F59E0B"
+        },
+        "CDR": {
+          "label": "CDR (Mitiq)",
+          "color": "#A855F7"
+        },
+        "ML": {
+          "label": "ML Mitigator",
+          "color": "#10B981"
+        }
+      },
+      "themes": {
+        "default": "dark",
+        "dark": {
+          "bg_primary": "#070B14",
+          "bg_secondary": "#0F172A",
+          "bg_blob_1": "#1D4ED8",
+          "bg_blob_2": "#7C3AED",
+          "card_bg": "#111827",
+          "card_border": "#1E293B",
+          "card_shadow": "#020617",
+          "text_primary": "#F8FAFC",
+          "text_secondary": "#94A3B8",
+          "accent": "#38BDF8",
+          "grid_color": "#1E293B",
+          "success_color": "#10B981",
+          "warning_color": "#F59E0B",
+          "danger_color": "#EF4444"
+        },
+        "light": {
+          "bg_primary": "#F8FAFC",
+          "bg_secondary": "#E2E8F0",
+          "bg_blob_1": "#BFDBFE",
+          "bg_blob_2": "#DDD6FE",
+          "card_bg": "#FFFFFF",
+          "card_border": "#CBD5E1",
+          "card_shadow": "#94A3B8",
+          "text_primary": "#0F172A",
+          "text_secondary": "#475569",
+          "accent": "#0284C7",
+          "grid_color": "#E2E8F0",
+          "success_color": "#059669",
+          "warning_color": "#D97706",
+          "danger_color": "#DC2626"
+        }
+      },
+      "fonts": {
+        "heading": "Space Grotesk, Inter, system-ui, sans-serif",
+        "body": "Inter, system-ui, sans-serif",
+        "mono": "JetBrains Mono, Consolas, monospace"
+      },
+      "animations": {
+        "enabled_by_default": true,
+        "fade_duration_ms": 450,
+        "stagger_delay_ms": 80,
+        "float_duration_s": 6.0,
+        "float_amplitude_px": 6,
+        "pulse_duration_s": 1.8,
+        "tilt_deg": 2.5,
+        "hover_lift_px": 4,
+        "countup_duration_ms": 900,
+        "plotly_frame_ms": 450,
+        "plotly_transition_ms": 300
+      },
+      "hero": {
+        "threejs_version": "0.160.0",
+        "threejs_cdn_url": "https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js",
+        "height_px": 230,
+        "particle_count": 48,
+        "orb_count": 6,
+        "float_amplitude": 0.35,
+        "connection_distance": 2.6
+      },
+      "live_lab": {
+        "depth_min": 2,
+        "depth_max": 20,
+        "default_depth": 12,
+        "time_limit_seconds": 60,
+        "circuit_max_layers": 12,
+        "toast_template": "Live simulation finished in {elapsed:.2f}s",
+        "confetti": false
+      },
+      "data": {
+        "max_scatter_points": 2000,
+        "preview_rows": 50,
+        "cache_ttl_seconds": 300
+      },
+      "filenames": {
+        "final_comparison": "final_comparison.csv",
+        "final_by_depth": "final_by_depth.csv",
+        "final_cost": "final_cost.csv",
+        "final_ci": "final_ci.csv",
+        "final_failures": "final_failures.csv",
+        "best_params": "best_params.json",
+        "baseline_params": "baseline_params.json",
+        "best_model": "best_model.pkl",
+        "test_results": "test_results.csv",
+        "validation_scores": "validation_scores.csv",
+        "experiments_summary": "experiments_summary.json",
+        "exp_e1": "exp_E1_noise_realism.csv",
+        "exp_e2": "exp_E2_training_size.csv",
+        "exp_e3": "exp_E3_depth_limit.csv",
+        "exp_e3_breaks": "exp_E3_breaking_depths.csv",
+        "exp_e4": "exp_E4_noise_mismatch.csv",
+        "exp_e5": "exp_E5_finite_shots.csv"
+      },
+      "text": {
+        "missing_file_template": "Missing or invalid file for profile '{profile}': {file_path}. Fix: {hint}",
+        "about_overview": "Near-term quantum circuits suffer gate errors, decoherence, and measurement bit-flips that shrink and bias Pauli expectation values in [-1, 1]. This project trains lightweight ML models on shallow circuits (depths 2..8) to map noisy expectation values back toward noiseless ground truth on deeper unseen circuits (depths 10..20), then benchmarks ML against raw measurements, rescaling baselines, Zero-Noise Extrapolation (ZNE), and Clifford Data Regression (CDR).\n",
+        "honest_limits": "ML mitigation assumes noise rates do not drift far from training calibration (Experiment E4), requires enough measurement shots so shot variance does not dominate rescaled errors (E5), and assumes all feature observables are Z-type so one computational-basis run yields all inputs simultaneously.\n",
+        "ai_use_note": "Built with AI coding assistance for scaffolding, Qiskit/Mitiq API verification, test generation, and Streamlit dashboard implementation; all experiments and numerical claims were executed and verified directly inside the project virtual environment.\n",
+        "glossary": [
+          {
+            "term": "Expectation Value",
+            "definition": "Average outcome of measuring a Pauli observable such as Z0Z1, always bounded in [-1, 1]."
+          },
+          {
+            "term": "Depolarizing Noise",
+            "definition": "Channel that mixes a qubit state toward the maximally mixed state with probability p, shrinking expectations toward 0."
+          },
+          {
+            "term": "ZNE (Zero-Noise Extrapolation)",
+            "definition": "Amplifies circuit gate noise via folding (e.g. scales 1, 3, 5) and extrapolates back to zero noise."
+          },
+          {
+            "term": "CDR (Clifford Data Regression)",
+            "definition": "Generates near-Clifford copies whose ideal values are classically tractable, fits noisy->ideal regression, and applies it to the target circuit."
+          },
+          {
+            "term": "Extrapolation Depth",
+            "definition": "Test circuit depths (10..20) deeper than any circuit seen during ML training (2..8)."
+          }
+        ],
+        "citations": [
+          "Qiskit Contributors, Qiskit: An Open-source Framework for Quantum Computing (v2.6.3) & Qiskit Aer (v0.18.4).",
+          "LaRose et al., Mitiq: A software package for error mitigation on noisy quantum computers, Quantum 6, 774 (2022).",
+          "Temme, Bravyi, Gambetta, Error Mitigation for Short-Depth Quantum Circuits, PRL 119, 180509 (2017) [ZNE].",
+          "Czarnik et al., Error mitigation with Clifford quantum-circuit data, Quantum 5, 592 (2021) [CDR]."
+        ]
+      }
+    }
+  }
+}

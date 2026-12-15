@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: {{ font_heading }};
+    color: {{ text_primary }};
+  }
+  #hero-wrap {
+    position: relative;
+    width: 100%;
+    height: {{ height_px }}px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid {{ card_border }};
+    background: radial-gradient(circle at 20% 20%, {{ blob_1_rgba }}, transparent 55%),
+                radial-gradient(circle at 80% 75%, {{ blob_2_rgba }}, transparent 55%),
+                {{ card_bg_rgba }};
+  }
+  #hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #hero-fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: space-around;
+    pointer-events: none;
+  }
+  .fallback-orb {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, {{ accent }}, {{ blob_2 }});
+    box-shadow: 0 0 28px {{ accent }};
+    opacity: 0.72;
+  }
+  #hero-overlay {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.5rem 2rem;
+    pointer-events: none;
+  }
+  .hero-pill {
+    display: inline-block;
+    width: fit-content;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid {{ accent }};
+    color: {{ accent }};
+    background: {{ bg_primary_rgba }};
+    margin-bottom: 0.6rem;
+  }
+  .hero-title {
+    font-size: 1.95rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: {{ text_primary }};
+    margin-bottom: 0.45rem;
+    text-shadow: 0 2px 14px {{ card_shadow_rgba }};
+  }
+  .hero-tagline {
+    max-width: 720px;
+    font-size: 0.96rem;
+    line-height: 1.45;
+    color: {{ text_secondary }};
+  }
+  @media (max-width: 640px) {
+    .hero-title { font-size: 1.35rem; }
+    .hero-tagline { font-size: 0.84rem; }
+    #hero-overlay { padding: 1rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+<div id="hero-wrap">
+  <canvas id="hero-canvas"></canvas>
+  <div id="hero-fallback">
+    {% for _ in range(orb_count) %}
+      <div class="fallback-orb"></div>
+    {% endfor %}
+  </div>
+  <div id="hero-overlay">
+    <span class="hero-pill">{{ profile_label }}</span>
+    <div class="hero-title">{{ app_title }}</div>
+    <div class="hero-tagline">{{ tagline }}</div>
+  </div>
+</div>
+
+<script src="{{ threejs_cdn_url }}"></script>
+<script>
+(function() {
+  const animationsEnabled = {{ animations_enabled | tojson }};
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const allowMotion = Boolean(animationsEnabled && !reducedMotion);
+
+  const canvas = document.getElementById("hero-canvas");
+  const fallback = document.getElementById("hero-fallback");
+
+  function showFallback() {
+    canvas.style.display = "none";
+    fallback.style.display = "flex";
+  }
+
+  if (typeof THREE === "undefined") {
+    showFallback();
+    return;
+  }
+
+  let renderer = null;
+  let rafId = null;
+  let isPaused = false;
+
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+  } catch (e) {
+    showFallback();
+    return;
+  }
+
+  const wrap = document.getElementById("hero-wrap");
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(50, wrap.clientWidth / wrap.clientHeight, 0.1, 100);
+  camera.position.z = 7.5;
+
+  function resize() {
+    const w = wrap.clientWidth || 800;
+    const h = wrap.clientHeight || {{ height_px }};
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+  }
+  resize();
+
+  const orbCount = {{ orb_count }};
+  const particleCount = {{ particle_count }};
+  const floatAmp = {{ float_amplitude }};
+  const connectDist = {{ connection_distance }};
+
+  const orbColors = {{ orb_colors | tojson }};
+  const orbs = [];
+  const orbGeom = new THREE.SphereGeometry(0.24, 24, 24);
+
+  for (let i = 0; i < orbCount; i++) {
+    const col = orbColors[i % orbColors.length];
+    const mat = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.88 });
+    const mesh = new THREE.Mesh(orbGeom, mat);
+    const angle = (i / orbCount) * Math.PI * 2;
+    const baseX = Math.cos(angle) * 2.9 + (i % 2 === 0 ? 0.4 : -0.4);
+    const baseY = Math.sin(angle) * 1.15;
+    const baseZ = (i % 3 - 1) * 0.8;
+    mesh.position.set(baseX, baseY, baseZ);
+    mesh.userData = { baseX: baseX, baseY: baseY, baseZ: baseZ, phase: i * 1.1 };
+    scene.add(mesh);
+    orbs.push(mesh);
+  }
+
+  // Background star/qubit particles
+  const pPositions = new Float32Array(particleCount * 3);
+  for (let i = 0; i < particleCount; i++) {
+    pPositions[i * 3] = (Math.random() - 0.5) * 10.5;
+    pPositions[i * 3 + 1] = (Math.random() - 0.5) * 4.2;
+    pPositions[i * 3 + 2] = (Math.random() - 0.5) * 3.0;
+  }
+  const pGeom = new THREE.BufferGeometry();
+  pGeom.setAttribute("position", new THREE.BufferAttribute(pPositions, 3));
+  const pMat = new THREE.PointsMaterial({ color: "{{ accent }}", size: 0.06, transparent: true, opacity: 0.65 });
+  const points = new THREE.Points(pGeom, pMat);
+  scene.add(points);
+
+  // Connecting lines between nearby orbs
+  const lineMat = new THREE.LineBasicMaterial({ color: "{{ accent }}", transparent: true, opacity: 0.35 });
+  const lineGeom = new THREE.BufferGeometry();
+  const lines = new THREE.LineSegments(lineGeom, lineMat);
+  scene.add(lines);
+
+  function updateLines() {
+    const verts = [];
+    for (let i = 0; i < orbs.length; i++) {
+      for (let j = i + 1; j < orbs.length; j++) {
+        if (orbs[i].position.distanceTo(orbs[j].position) <= connectDist) {
+          verts.push(
+            orbs[i].position.x, orbs[i].position.y, orbs[i].position.z,
+            orbs[j].position.x, orbs[j].position.y, orbs[j].position.z
+          );
+        }
+      }
+    }
+    lineGeom.setAttribute("position", new THREE.Float32BufferAttribute(verts, 3));
+  }
+
+  let mouseX = 0;
+  let mouseY = 0;
+  function onMouseMove(evt) {
+    const rect = wrap.getBoundingClientRect();
+    mouseX = ((evt.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 0.9;
+    mouseY = ((evt.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 0.6;
+  }
+  wrap.addEventListener("mousemove", onMouseMove);
+  window.addEventListener("resize", resize);
+
+  let t = 0;
+  function renderFrame() {
+    for (let i = 0; i < orbs.length; i++) {
+      const m = orbs[i];
+      const u = m.userData;
+      m.position.x = u.baseX + Math.sin(t * 0.7 + u.phase) * floatAmp + mouseX * 0.45;
+      m.position.y = u.baseY + Math.cos(t * 0.9 + u.phase) * floatAmp - mouseY * 0.45;
+      m.position.z = u.baseZ + Math.sin(t * 0.5 + u.phase) * 0.25;
+    }
+    points.rotation.y = t * 0.03 + mouseX * 0.15;
+    updateLines();
+    renderer.render(scene, camera);
+  }
+
+  function animate() {
+    if (!allowMotion || isPaused) {
+      renderFrame();
+      rafId = null;
+      return;
+    }
+    t += 0.016;
+    renderFrame();
+    rafId = window.requestAnimationFrame(animate);
+  }
+
+  function onVisibilityChange() {
+    if (document.hidden) {
+      isPaused = true;
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    } else {
+      isPaused = false;
+      if (allowMotion && rafId === null) {
+        animate();
+      }
+    }
+  }
+  document.addEventListener("visibilitychange", onVisibilityChange);
+
+  function cleanup() {
+    if (rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    wrap.removeEventListener("mousemove", onMouseMove);
+    window.removeEventListener("resize", resize);
+    document.removeEventListener("visibilitychange", onVisibilityChange);
+    if (renderer) {
+      renderer.dispose();
+    }
+  }
+  window.addEventListener("beforeunload", cleanup);
+
+  animate();
+})();
+</script>
+</body>
+</html>
+
